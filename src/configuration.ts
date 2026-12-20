@@ -91,6 +91,42 @@ export default class GlobalConfiguration {
     readonly gtagsForceCpp = new ResourceScopeEnumConfig('gnuGlobal.gtagsForceCpp', BoolOption, BoolDefault.Disabled);
 
     readonly gtagsSkipSymlink = new ResourceScopeEnumConfig('gnuGlobal.gtagSkipSymlink', GtagsSkipSymlinkOption, GtagsSkipSymlinkOption.None);
+
+    /*
+     * Paths used by "Rebuild LibraryPath Gtags Database".
+     * Folder-effective values come first (workspace folder order), then the
+     * workspace/user value that is not tied to a folder. Duplicates are dropped.
+     */
+    public collectLibraryPaths(): string[] {
+        const result: string[] = [];
+        const seen = new Set<string>();
+        const append = (paths: string[]) => {
+            if (!Array.isArray(paths)) {
+                return;
+            }
+            for (const raw of paths) {
+                if (typeof raw !== 'string') {
+                    continue;
+                }
+                const trimmed = raw.trim();
+                if (trimmed.length === 0 || seen.has(trimmed)) {
+                    continue;
+                }
+                seen.add(trimmed);
+                result.push(trimmed);
+            }
+        };
+
+        const folders = vscode.workspace.workspaceFolders;
+        if (folders) {
+            for (const folder of folders) {
+                append(this.libraryPaths.get(folder.uri));
+            }
+        }
+
+        append(vscode.workspace.getConfiguration().get<string[]>(this.libraryPaths.section, []));
+        return result;
+    }
 }
 
 /* Util function to get and check enum config */

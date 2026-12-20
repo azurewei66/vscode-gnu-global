@@ -2,7 +2,7 @@
     "name": "vscode-gnu-global",
     "displayName": "C/C++ GNU Global",
     "description": "Intellisense for C/C++ using GNU Global",
-    "version": "0.3.5",
+    "version": "0.3.6",
     "publisher": "jaycetyle",
     "preview": true,
     "repository": {
@@ -20,7 +20,8 @@
         "onLanguage:cpp",
         "onLanguage:c",
         "onCommand:extension.showGlobalVersion",
-        "onCommand:extension.rebuildGtags"
+        "onCommand:extension.rebuildGtags",
+        "onCommand:extension.rebuildLibraryPathGtags"
     ],
     "main": "./out/extension",
     "contributes": {
@@ -32,6 +33,10 @@
             {
                 "command": "extension.rebuildGtags",
                 "title": "Global: Rebuild Gtags Database"
+            },
+            {
+                "command": "extension.rebuildLibraryPathGtags",
+                "title": "Global: Rebuild LibraryPath Gtags Database"
             }
         ],
         "configuration": {
@@ -94,7 +99,7 @@
                         "array"
                     ],
                     "scope": "resource",
-                    "description": "(Experimental) Used as the path to search for library functions. If the specified tags is not found in the project, this extension also searches in these paths. Please note that 'Rebuild Gtags Database' doesn't rebuild the tag files for these libraries. You need to build tags for them individually."
+                    "description": "(Experimental) Used as the path to search for library functions. If the specified tags is not found in the project, this extension also searches in these paths. 'Rebuild Gtags Database' does not rebuild tag files for these libraries. Use 'Global: Rebuild LibraryPath Gtags Database' to build them."
                 },
                 "gnuGlobal.encoding": {
                     "type": [

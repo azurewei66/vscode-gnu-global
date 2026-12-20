@@ -36,9 +36,16 @@ This extension is forked/rewriten from [C/C++ Intellisense](https://marketplace.
 
 ## Command
 * `Global: Rebuild Gtags Database`
-    * Generate tag files for global by running 'gtags'.
+    * Generate tag files for global by running 'gtags' in each workspace root.
     * Upon saving your code, this extension will try to update tags files incrementally by running 'global -u'. If the auto update didn't do well for you, you can manully run this command to rebuild all tag files.
     * You may want to add the tag files, which are GTAGS, GRTAGS, and GPATH, to your global gitignore setting.
+    * This command does not rebuild tag files for `gnuGlobal.libraryPath`.
+
+* `Global: Rebuild LibraryPath Gtags Database`
+    * Generate tag files by running 'gtags' in each absolute path configured by `gnuGlobal.libraryPath`.
+    * Paths are collected from each workspace folder, then from the workspace and user settings. Duplicates are skipped.
+    * A failed path is recorded and the remaining paths continue. If every path succeeds, the extension shows "Build tag files successfully". Otherwise it lists the failed paths.
+    * If `gnuGlobal.libraryPath` is empty, the command reports that it is not configured and does not run 'gtags'.
 
 * `Global: Show GNU Global Version`
     * Show global verion by running 'global --version'.
@@ -66,7 +73,7 @@ This extension is forked/rewriten from [C/C++ Intellisense](https://marketplace.
 * `gnuGlobal.libraryPath`
     * Used as the path to search for library functions. If the specified tags is not found in the project, this extension also searches in these paths.
     * Must be absolute paths.
-    * 'Rebuild Gtags Database' doesn't rebuild the tag files for these libraries. You need to build tags for them individually.
+    * 'Rebuild Gtags Database' doesn't rebuild the tag files for these libraries. Run 'Global: Rebuild LibraryPath Gtags Database' to build them.
     * Folder / Workspace setting will override user setting just like other configurations.
 
 * `gnuGlobal.globalExecutable`

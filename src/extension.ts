@@ -7,6 +7,7 @@ import Configuration from './configuration';
 import AutoUpdateHandler from './autoUpdateHandler';
 import ShowVersionHandler from './showVersionHandler';
 import RebuildGtagsHandler from './rebuildGtagsHandler';
+import RebuildLibraryPathGtagsHandler from './rebuildLibraryPathGtagsHandler';
 import DefinitionProvider from './definitionProvider';
 import ReferenceProvider from './referenceProvider';
 import CompletionItemProvider from './completionItemProvider';
@@ -21,6 +22,7 @@ const gtags = new Gtags(configuration);
 const autoUpdateHandler = new AutoUpdateHandler(global, configuration);
 const showVersionHandler = new ShowVersionHandler(global);
 const rebuildGtagsHandler = new RebuildGtagsHandler(gtags);
+const rebuildLibraryPathGtagsHandler = new RebuildLibraryPathGtagsHandler(gtags, configuration);
 
 const disposables:vscode.Disposable[] = [];
 
@@ -45,6 +47,8 @@ export function activate(context: vscode.ExtensionContext) {
                      showVersionHandler.showGlobalVersion, showVersionHandler));
     disposables.push(vscode.commands.registerCommand('extension.rebuildGtags',
                      rebuildGtagsHandler.rebuildGtags, rebuildGtagsHandler));
+    disposables.push(vscode.commands.registerCommand('extension.rebuildLibraryPathGtags',
+                     rebuildLibraryPathGtagsHandler.rebuildLibraryPathGtags, rebuildLibraryPathGtagsHandler));
     disposables.push(vscode.workspace.onDidSaveTextDocument(
                      doc => autoUpdateHandler.autoUpdateTags(doc), autoUpdateHandler));
 

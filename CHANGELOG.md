@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.3.6] - 2026-12-08
+
+Added
+
+* Command `Global: Rebuild LibraryPath Gtags Database` to rebuild tag files for each path in `gnuGlobal.libraryPath`
+
 ## [0.3.5] - 2021-06-12
 
 Fixed
